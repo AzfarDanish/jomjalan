@@ -15,10 +15,6 @@ class Destination {
     this.formatted = data.formatted || this.name;
   }
 
-  isCountry() {
-    return false;
-  }
-
   getDisplayName() {
     return this.name;
   }
@@ -66,10 +62,6 @@ class CountryDestination extends Destination {
   constructor(data) {
     super(data);
     this.resultType = 'country';
-  }
-
-  isCountry() {
-    return true;
   }
 
   getDisplayName() {

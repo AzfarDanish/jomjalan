@@ -7,31 +7,10 @@ const Trip = require('../models/Trip');
 class TripRepository {
   constructor(storageKey = 'jomjalan_trips_v1') {
     this.storageKey = storageKey;
-    this.subscribers = new Set();
   }
 
-  // Subscribe to changes in the repository (Observer pattern)
-  subscribe(callback) {
-    if (typeof callback === 'function') {
-      this.subscribers.add(callback);
-    }
-    return () => this.unsubscribe(callback);
-  }
-
-  unsubscribe(callback) {
-    this.subscribers.delete(callback);
-  }
-
-  // Notify local subscribers and dispatch window event for frontend synchronization
+  // Dispatch window event for frontend synchronization
   _notify(action, trip) {
-    for (const callback of this.subscribers) {
-      try {
-        callback({ action, trip, trips: this.getAll() });
-      } catch (err) {
-        console.error('Error in TripRepository subscriber callback:', err);
-      }
-    }
-
     if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
       try {
         window.dispatchEvent(
